@@ -1,0 +1,2219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>AI Commerce Intelligence</title>
+
+<link rel="stylesheet" href="/style.css?v=20260823-source-first">
+
+<style>
+
+.source-first{
+  max-width:1500px;
+  margin:auto;
+}
+
+.source-hero{
+  display:grid;
+  grid-template-columns:430px 1fr;
+  gap:28px;
+  padding:24px;
+  background:linear-gradient(145deg,#111a2b,#0b111d);
+  border:1px solid #293750;
+  border-radius:22px;
+  margin-top:20px;
+}
+
+.source-image-wrap{
+  position:relative;
+  height:390px;
+  background:#070c15;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid #202d43;
+}
+
+.source-image{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.source-image-empty{
+  height:100%;
+  display:grid;
+  place-items:center;
+  color:#71809a;
+  font-size:50px;
+}
+
+.source-info{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.source-platform{
+  color:#738bff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.source-title{
+  margin:10px 0 0;
+  font-size:32px;
+  line-height:1.15;
+  letter-spacing:-1px;
+}
+
+.source-brand{
+  color:#8f9db5;
+  font-size:14px;
+  font-weight:800;
+  margin-top:9px;
+}
+
+.source-price{
+  margin-top:22px;
+  font-size:36px;
+  font-weight:950;
+}
+
+.source-rating{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+  color:#aeb9cd;
+  font-size:12px;
+}
+
+.source-rating strong{
+  color:#f4c65d;
+}
+
+.source-facts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:23px;
+}
+
+.source-fact{
+  padding:11px;
+  background:#0a101b;
+  border:1px solid #202d43;
+  border-radius:10px;
+}
+
+.source-fact span{
+  display:block;
+  color:#687892;
+  font-size:8px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.source-fact b{
+  display:block;
+  margin-top:5px;
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.source-badge-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:16px;
+}
+
+.source-badge{
+  padding:7px 10px;
+  border-radius:8px;
+  background:#10251e;
+  border:1px solid #20513f;
+  color:#5de3a5;
+  font-size:9px;
+  font-weight:850;
+}
+
+.quick-source-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:15px;
+}
+
+.quick-source{
+  padding:17px;
+  background:#101827;
+  border:1px solid #25334b;
+  border-radius:15px;
+}
+
+.quick-source-value{
+  font-size:23px;
+  font-weight:950;
+}
+
+.quick-source-label{
+  margin-top:5px;
+  color:#71809a;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+
+.real-label{
+  margin-top:5px;
+  color:#48d99a;
+  font-size:8px;
+  font-weight:900;
+}
+
+.review-section,
+.ai-section{
+  margin-top:22px;
+  padding:21px;
+  background:#0f1726;
+  border:1px solid #25334b;
+  border-radius:17px;
+}
+
+.section-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:15px;
+  margin-bottom:15px;
+}
+
+.section-kicker{
+  color:#6e82a7;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.15em;
+}
+
+.section-title{
+  margin:4px 0 0;
+  font-size:18px;
+}
+
+.fetch-confirmed{
+  padding:7px 10px;
+  border-radius:20px;
+  background:#10251e;
+  border:1px solid #20513f;
+  color:#5de3a5;
+  font-size:9px;
+  font-weight:900;
+}
+
+.review-grid{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:12px;
+}
+
+.review-count{
+  padding:18px;
+  background:#0a101b;
+  border:1px solid #202d43;
+  border-radius:13px;
+}
+
+.review-number{
+  font-size:40px;
+  font-weight:950;
+}
+
+.review-muted{
+  margin-top:6px;
+  color:#79869d;
+  font-size:10px;
+  line-height:1.5;
+}
+
+.review-list{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.review-card{
+  padding:15px;
+  background:#0a101b;
+  border:1px solid #202d43;
+  border-radius:13px;
+}
+
+.review-card-rating{
+  color:#f4c65d;
+  font-size:11px;
+}
+
+.review-card-title{
+  margin-top:8px;
+  font-size:11px;
+  font-weight:850;
+}
+
+.review-card-text{
+  margin-top:7px;
+  color:#aab5c8;
+  font-size:10px;
+  line-height:1.55;
+}
+
+.ai-status{
+  min-height:100px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px;
+  background:#0a101b;
+  border:1px solid #202d43;
+  border-radius:13px;
+}
+
+.ai-spinner{
+  width:30px;
+  height:30px;
+  flex-shrink:0;
+  border:3px solid #25334b;
+  border-top-color:#7088ff;
+  border-radius:50%;
+  animation:spin .75s linear infinite;
+}
+
+.ai-status-title{
+  font-size:12px;
+  font-weight:900;
+}
+
+.ai-status-text{
+  margin-top:5px;
+  color:#78869e;
+  font-size:10px;
+  line-height:1.5;
+}
+
+.ai-error{
+  border-color:#5b2d37;
+  background:#21161b;
+}
+
+.ai-error-title{
+  color:#ff929d;
+}
+
+.ai-error button{
+  margin-top:12px;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid #69414a;
+  background:#321d24;
+  color:#ffb4bc;
+  cursor:pointer;
+  font-size:10px;
+  font-weight:850;
+}
+
+.analysis-result{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:20px;
+}
+
+.analysis-score{
+  display:grid;
+  place-items:center;
+  min-height:150px;
+  border-radius:15px;
+  background:#0a101b;
+  border:1px solid #202d43;
+}
+
+.analysis-score-number{
+  font-size:46px;
+  font-weight:950;
+}
+
+.analysis-score-label{
+  color:#71809a;
+  font-size:9px;
+  font-weight:850;
+}
+
+.analysis-summary{
+  padding:18px;
+  background:#0a101b;
+  border:1px solid #202d43;
+  border-radius:15px;
+}
+
+.analysis-summary b{
+  font-size:11px;
+}
+
+.analysis-summary p{
+  color:#b1bbcc;
+  font-size:11px;
+  line-height:1.7;
+}
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@media(max-width:950px){
+
+  .source-hero{
+    grid-template-columns:1fr;
+  }
+
+  .quick-source-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .review-grid{
+    grid-template-columns:1fr;
+  }
+
+  .review-list{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .source-title{
+    font-size:24px;
+  }
+
+  .source-image-wrap{
+    height:280px;
+  }
+
+  .quick-source-grid{
+    grid-template-columns:1fr;
+  }
+
+  .source-facts{
+    grid-template-columns:1fr;
+  }
+
+  .analysis-result{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="/premium.css?v=20260823">`r`n<link rel="stylesheet" href="/premium-v2.css?v=2">
+<style id="premium-compliance-override">
+/* ============================================================
+   PREMIUM COMPLIANCE UI
+   ============================================================ */
+
+.compliance-card,
+.compliance-section,
+.result-card,
+.analysis-card,
+.evidence-card,
+.risk-card,
+.verification-card,
+.missing-data-card {
+  position: relative !important;
+  width: 100% !important;
+  margin: 12px 0 !important;
+  padding: 20px !important;
+
+  background:
+    linear-gradient(145deg,
+      rgba(18,28,48,.96),
+      rgba(8,15,29,.96)) !important;
+
+  border: 1px solid rgba(110,140,195,.20) !important;
+  border-radius: 17px !important;
+
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.20),
+    inset 0 1px 0 rgba(255,255,255,.045) !important;
+
+  overflow: hidden !important;
+
+  transition:
+    transform .28s ease,
+    border-color .28s ease,
+    box-shadow .28s ease !important;
+}
+
+.compliance-card:hover,
+.compliance-section:hover,
+.result-card:hover,
+.analysis-card:hover,
+.evidence-card:hover,
+.risk-card:hover {
+  transform: translateY(-3px);
+
+  border-color: rgba(89,108,255,.42) !important;
+
+  box-shadow:
+    0 28px 65px rgba(0,0,0,.30),
+    0 0 35px rgba(89,108,255,.08) !important;
+}
+
+/* premium top light */
+.compliance-card::before,
+.compliance-section::before,
+.result-card::before,
+.analysis-card::before {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 0;
+  height: 1px;
+
+  background:
+    linear-gradient(90deg,
+      transparent,
+      rgba(255,255,255,.35),
+      transparent);
+
+  pointer-events: none;
+}
+
+/* headings */
+.compliance-card h2,
+.compliance-section h2,
+.result-card h2,
+.analysis-card h2 {
+  color: #f5f7ff !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  letter-spacing: -.4px;
+  margin: 0 0 14px !important;
+}
+
+/* paragraphs */
+.compliance-card p,
+.compliance-section p,
+.result-card p,
+.analysis-card p {
+  color: #aeb8cc !important;
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+
+/* status */
+.status,
+.verification-status,
+.compliance-status {
+  display: inline-flex !important;
+  align-items: center;
+
+  padding: 5px 10px !important;
+
+  border-radius: 7px !important;
+
+  background: rgba(21,185,129,.10) !important;
+  border: 1px solid rgba(21,185,129,.25) !important;
+
+  color: #35e4a0 !important;
+
+  font-size: 9px !important;
+  font-weight: 900 !important;
+}
+
+/* data blocks */
+.product-verification,
+.verification-details,
+.product-details {
+  display: grid !important;
+  grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+  gap: 12px !important;
+  margin-top: 15px !important;
+}
+
+.product-verification > *,
+.verification-details > *,
+.product-details > * {
+  padding: 11px 12px !important;
+
+  background: rgba(255,255,255,.025) !important;
+
+  border: 1px solid rgba(120,145,200,.10) !important;
+  border-radius: 10px !important;
+}
+
+.product-verification small,
+.verification-details small,
+.product-details small {
+  display: block;
+  margin-bottom: 5px;
+
+  color: #7f8ba2 !important;
+  font-size: 8px !important;
+}
+
+.product-verification strong,
+.verification-details strong,
+.product-details strong {
+  color: #eef2ff !important;
+  font-size: 10px !important;
+}
+
+/* missing data */
+.missing-data,
+.missing-items,
+.recommendation-list {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 9px !important;
+  margin-top: 13px !important;
+}
+
+.missing-data span,
+.missing-items span,
+.recommendation-list span,
+.missing-data li,
+.missing-items li {
+  display: inline-flex !important;
+  align-items: center;
+
+  padding: 7px 11px !important;
+
+  border-radius: 9px !important;
+
+  background: rgba(139,92,246,.07) !important;
+  border: 1px solid rgba(139,92,246,.18) !important;
+
+  color: #dce1ef !important;
+  font-size: 9px !important;
+
+  list-style: none;
+}
+
+.missing-data span::before,
+.missing-items span::before,
+.recommendation-list span::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  margin-right: 7px;
+
+  border-radius: 50%;
+
+  background: #9b6cff;
+
+  box-shadow: 0 0 9px rgba(155,108,255,.7);
+}
+
+/* risk table */
+.risk-table,
+.compliance-table,
+.analysis-table {
+  width: 100% !important;
+
+  margin-top: 14px !important;
+
+  border-collapse: separate !important;
+  border-spacing: 0;
+
+  border: 1px solid rgba(120,145,200,.13) !important;
+  border-radius: 10px !important;
+
+  overflow: hidden;
+}
+
+.risk-table th,
+.compliance-table th,
+.analysis-table th {
+  padding: 10px 12px !important;
+
+  color: #9ca8bd !important;
+
+  background: rgba(255,255,255,.025) !important;
+
+  border-bottom: 1px solid rgba(120,145,200,.12) !important;
+
+  text-align: left;
+
+  font-size: 9px !important;
+}
+
+.risk-table td,
+.compliance-table td,
+.analysis-table td {
+  padding: 10px 12px !important;
+
+  color: #dce1ec !important;
+
+  background: rgba(8,15,28,.45) !important;
+
+  border-bottom: 1px solid rgba(120,145,200,.08) !important;
+
+  font-size: 9px !important;
+}
+
+.risk-table tr:hover td,
+.compliance-table tr:hover td,
+.analysis-table tr:hover td {
+  background: rgba(89,108,255,.055) !important;
+}
+
+/* risk badges */
+.risk-high,
+.badge-high,
+.high {
+  display: inline-flex !important;
+
+  padding: 4px 8px !important;
+
+  border-radius: 6px !important;
+
+  color: #ff7080 !important;
+
+  background: rgba(239,91,105,.12) !important;
+
+  border: 1px solid rgba(239,91,105,.25) !important;
+}
+
+.risk-medium,
+.badge-medium,
+.medium {
+  display: inline-flex !important;
+
+  padding: 4px 8px !important;
+
+  border-radius: 6px !important;
+
+  color: #ffc247 !important;
+
+  background: rgba(243,179,61,.12) !important;
+
+  border: 1px solid rgba(243,179,61,.25) !important;
+}
+
+.risk-low,
+.badge-low,
+.low {
+  display: inline-flex !important;
+
+  padding: 4px 8px !important;
+
+  border-radius: 6px !important;
+
+  color: #40e6a4 !important;
+
+  background: rgba(21,185,129,.12) !important;
+
+  border: 1px solid rgba(21,185,129,.25) !important;
+}
+
+/* buttons */
+.compliance-card button,
+.compliance-section button,
+.result-card button {
+  min-height: 34px !important;
+
+  padding: 7px 13px !important;
+
+  border-radius: 8px !important;
+
+  border: 1px solid rgba(139,92,246,.55) !important;
+
+  background: rgba(139,92,246,.07) !important;
+
+  color: #b88cff !important;
+
+  font-size: 9px !important;
+  font-weight: 800 !important;
+
+  transition: .25s ease;
+}
+
+.compliance-card button:hover,
+.compliance-section button:hover,
+.result-card button:hover {
+  color: #fff !important;
+
+  background:
+    linear-gradient(135deg,#596cff,#8b5cf6) !important;
+
+  border-color: transparent !important;
+
+  box-shadow:
+    0 10px 28px rgba(89,108,255,.28);
+
+  transform: translateY(-2px);
+}
+
+/* listing quality */
+.listing-quality,
+.quality-analysis {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr 140px !important;
+  gap: 18px !important;
+  align-items: center;
+}
+
+.strengths {
+  color: #3de4a2 !important;
+}
+
+.weaknesses {
+  color: #ff6578 !important;
+}
+
+.strengths li,
+.weaknesses li {
+  margin: 8px 0;
+  font-size: 10px;
+  list-style: none;
+}
+
+.strengths li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: #35e4a0;
+  font-weight: 900;
+}
+
+.weaknesses li::before {
+  content: "×";
+  margin-right: 8px;
+  color: #ff6376;
+  font-weight: 900;
+}
+
+/* score ring */
+.score-ring,
+.quality-ring {
+  width: 105px !important;
+  height: 105px !important;
+
+  margin-left: auto;
+
+  display: grid !important;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle,#0d1728 57%,transparent 59%),
+    conic-gradient(
+      #38d6d0 0deg,
+      #38d6d0 235deg,
+      #263348 235deg,
+      #263348 360deg
+    ) !important;
+
+  box-shadow:
+    0 0 28px rgba(32,199,232,.12);
+}
+
+.score-ring strong,
+.quality-ring strong {
+  color: #f5f8ff !important;
+  font-size: 24px !important;
+  font-weight: 900 !important;
+}
+
+/* responsive */
+@media (max-width: 1000px) {
+  .product-verification,
+  .verification-details,
+  .product-details {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+
+  .listing-quality,
+  .quality-analysis {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-verification,
+  .verification-details,
+  .product-details,
+  .listing-quality,
+  .quality-analysis {
+    grid-template-columns: 1fr !important;
+  }
+
+  .compliance-card,
+  .compliance-section,
+  .result-card {
+    padding: 14px !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<button
+  id="themeToggle"
+  class="theme-toggle"
+  type="button"
+  aria-label="Toggle theme"
+  title="Toggle light / dark theme"
+>
+  ◐
+</button>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+  <div class="logo">
+    🤖 <span>AI Commerce</span>
+  </div>
+
+  <nav>
+
+    <a class="nav active" href="/index.html">
+      ⌂ <span>Dashboard</span>
+    </a>
+
+    <a class="nav" href="/product.html">
+      ▣ <span>Product</span>
+    </a>
+
+    <a class="nav" href="/compliance.html">
+      ◈ <span>Compliance</span>
+    </a>
+
+    <a class="nav" href="/reviews.html">
+      ★ <span>Reviews</span>
+    </a>
+
+    <a class="nav" href="/evidence.html">
+      ✓ <span>Evidence</span>
+    </a>
+
+  </nav>
+
+  <div class="side-bottom">
+    <span class="dot"></span>
+    Source system ready
+  </div>
+
+</aside>
+
+
+<main class="main">
+
+<header class="header">
+
+  <div>
+
+    <div class="eyebrow">
+      AI E-COMMERCE INTELLIGENCE
+    </div>
+
+    <h1>
+      Product Intelligence Dashboard
+    </h1>
+
+    <p>
+      Real source data first. AI intelligence after rendering.
+    </p>
+
+  </div>
+
+  <div id="status" class="status">
+    READY
+  </div>
+
+</header>
+
+
+<section class="scanner">
+
+  <div class="scanner-input">
+
+    🔗
+
+    <input
+      id="urlInput"
+      type="url"
+      placeholder="Paste Amazon, Flipkart or product URL..."
+      autocomplete="off"
+    >
+
+  </div>
+
+  <button id="scanBtn">
+    Scan Product
+  </button>
+
+</section>
+
+
+<div id="pipeline" class="pipeline hidden">
+
+  <div class="pipeline-step active">
+    <span>1</span>
+
+    <div>
+      <b>FETCH</b>
+      <small>Getting real source data</small>
+    </div>
+  </div>
+
+  <div class="pipeline-line"></div>
+
+  <div class="pipeline-step">
+    <span>2</span>
+
+    <div>
+      <b>RENDER</b>
+      <small>Showing product immediately</small>
+    </div>
+  </div>
+
+  <div class="pipeline-line"></div>
+
+  <div class="pipeline-step">
+    <span>3</span>
+
+    <div>
+      <b>AI</b>
+      <small>Analyzing rendered data</small>
+    </div>
+  </div>
+
+</div>
+
+
+<div id="app">
+
+  <div class="hero-empty">
+
+    <div class="hero-icon">
+      ⌕
+    </div>
+
+    <h2>
+      Ready to scan a product
+    </h2>
+
+    <p>
+      Enter a real product URL to fetch product information
+      and customer review data.
+    </p>
+
+  </div>
+
+</div>
+
+
+</main>
+
+</div>
+
+
+<script>
+
+(function(){
+
+"use strict";
+
+
+const input =
+  document.getElementById("urlInput");
+
+const button =
+  document.getElementById("scanBtn");
+
+const app =
+  document.getElementById("app");
+
+const status =
+  document.getElementById("status");
+
+const pipeline =
+  document.getElementById("pipeline");
+
+
+let currentData = null;
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function esc(value){
+
+  if(
+    value === null ||
+    value === undefined
+  ){
+
+    return "Not available";
+
+  }
+
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+
+function number(value){
+
+  if(
+    value === null ||
+    value === undefined ||
+    value === ""
+  ){
+
+    return "N/A";
+
+  }
+
+  const n =
+    Number(value);
+
+  return Number.isFinite(n)
+    ? n.toLocaleString("en-IN")
+    : esc(value);
+}
+
+
+function price(value,currency="INR"){
+
+  if(
+    value === null ||
+    value === undefined ||
+    value === ""
+  ){
+
+    return "Price unavailable";
+
+  }
+
+  if(currency === "INR"){
+
+    return "₹" +
+      Number(value).toLocaleString("en-IN");
+
+  }
+
+  return esc(value) +
+    " " +
+    esc(currency);
+
+}
+
+
+function arr(value){
+
+  return Array.isArray(value)
+    ? value
+    : [];
+
+}
+
+
+function stars(value){
+
+  const n =
+    Math.max(
+      0,
+      Math.min(
+        5,
+        Number(value) || 0
+      )
+    );
+
+  return "★".repeat(Math.round(n)) +
+         "☆".repeat(5-Math.round(n));
+
+}
+
+
+/* =========================================================
+   SAVE DATA
+========================================================= */
+
+function saveData(data){
+
+  currentData = data;
+
+  try{
+
+    localStorage.setItem(
+      "aiCommerceLastScan",
+      JSON.stringify(data)
+    );
+
+  }catch(error){
+
+    console.warn(
+      "Could not save scan data:",
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDER SOURCE DATA
+   THIS HAPPENS BEFORE AI REQUEST
+========================================================= */
+
+function renderSourceData(data){
+
+  const p =
+    data.product || {};
+
+  const reviews =
+    data.reviews || {};
+
+  const images =
+    arr(p.image);
+
+  const mainImage =
+    images[0] || "";
+
+  const fetchedReviews =
+    arr(reviews.items);
+
+  const listedReviews =
+    p.reviewCount;
+
+  app.innerHTML = `
+
+    <div class="source-first">
+
+
+      <div class="source-hero">
+
+
+        <div class="source-image-wrap">
+
+          ${
+            mainImage
+            ?
+            `
+              <img
+                class="source-image"
+                src="${esc(mainImage)}"
+                alt="${esc(p.name)}"
+              >
+            `
+            :
+            `
+              <div class="source-image-empty">
+                📦
+              </div>
+            `
+          }
+
+        </div>
+
+
+        <div class="source-info">
+
+
+          <div class="source-platform">
+
+            ${esc(
+              data.platform ||
+              "E-COMMERCE"
+            )}
+
+          </div>
+
+
+          <h2 class="source-title">
+
+            ${esc(
+              p.name ||
+              "Product name unavailable"
+            )}
+
+          </h2>
+
+
+          <div class="source-brand">
+
+            ${esc(
+              p.brand ||
+              "Brand unavailable"
+            )}
+
+          </div>
+
+
+          <div class="source-price">
+
+            ${price(
+              p.price,
+              p.currency || "INR"
+            )}
+
+          </div>
+
+
+          <div class="source-rating">
+
+            <strong>
+              ${stars(p.rating)}
+              ${esc(p.rating ?? "N/A")}
+            </strong>
+
+            <span>
+              ${number(p.ratingCount)}
+              ratings
+            </span>
+
+            <span>
+              ${number(p.reviewCount)}
+              listed reviews
+            </span>
+
+          </div>
+
+
+          <div class="source-facts">
+
+            <div class="source-fact">
+              <span>SKU</span>
+              <b>${esc(p.sku)}</b>
+            </div>
+
+            <div class="source-fact">
+              <span>Color</span>
+              <b>${esc(p.color)}</b>
+            </div>
+
+            <div class="source-fact">
+              <span>Availability</span>
+              <b>
+                ${
+                  p.availability
+                  ? "In Stock"
+                  : "Not available"
+                }
+              </b>
+            </div>
+
+            <div class="source-fact">
+              <span>Condition</span>
+              <b>${esc(p.condition)}</b>
+            </div>
+
+          </div>
+
+
+          <div class="source-badge-row">
+
+            <span class="source-badge">
+              ✓ REAL FETCH
+            </span>
+
+            <span class="source-badge">
+              ✓ PRODUCT EXTRACTED
+            </span>
+
+            ${
+              fetchedReviews.length
+              ?
+              `
+              <span class="source-badge">
+                ✓ REVIEWS FOUND
+              </span>
+              `
+              :
+              ""
+            }
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <div class="quick-source-grid">
+
+
+        <div class="quick-source">
+
+          <div class="quick-source-value">
+            ${price(
+              p.price,
+              p.currency || "INR"
+            )}
+          </div>
+
+          <div class="quick-source-label">
+            CURRENT PRICE
+          </div>
+
+          <div class="real-label">
+            SOURCE DATA
+          </div>
+
+        </div>
+
+
+        <div class="quick-source">
+
+          <div class="quick-source-value">
+            ${esc(p.rating ?? "N/A")}
+          </div>
+
+          <div class="quick-source-label">
+            RATING
+          </div>
+
+          <div class="real-label">
+            SOURCE DATA
+          </div>
+
+        </div>
+
+
+        <div class="quick-source">
+
+          <div class="quick-source-value">
+            ${number(p.ratingCount)}
+          </div>
+
+          <div class="quick-source-label">
+            RATINGS
+          </div>
+
+          <div class="real-label">
+            SOURCE DATA
+          </div>
+
+        </div>
+
+
+        <div class="quick-source">
+
+          <div class="quick-source-value">
+            ${fetchedReviews.length}
+          </div>
+
+          <div class="quick-source-label">
+            REVIEW TEXTS FETCHED
+          </div>
+
+          <div class="real-label">
+            SOURCE DATA
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+      <section class="review-section">
+
+        <div class="section-top">
+
+          <div>
+
+            <div class="section-kicker">
+              CUSTOMER DATA
+            </div>
+
+            <h2 class="section-title">
+              Customer Reviews
+            </h2>
+
+          </div>
+
+          <div class="fetch-confirmed">
+            ✓ FETCH COMPLETE
+          </div>
+
+        </div>
+
+
+        <div class="review-grid">
+
+
+          <div class="review-count">
+
+            <div class="review-number">
+              ${fetchedReviews.length}
+            </div>
+
+            <b>
+              Review texts fetched
+            </b>
+
+            <div class="review-muted">
+
+              ${
+                listedReviews != null
+                ?
+                `${number(listedReviews)}
+                 reviews are listed by the product source.`
+                :
+                "Source review count unavailable."
+              }
+
+            </div>
+
+          </div>
+
+
+          <div class="review-list">
+
+            ${
+              fetchedReviews.length
+              ?
+              fetchedReviews
+                .slice(0,6)
+                .map(review => `
+
+                  <div class="review-card">
+
+                    <div class="review-card-rating">
+
+                      ${stars(review.rating)}
+
+                    </div>
+
+                    <div class="review-card-title">
+
+                      ${esc(
+                        review.title ||
+                        "Customer review"
+                      )}
+
+                    </div>
+
+                    <div class="review-card-text">
+
+                      ${esc(
+                        review.text ||
+                        "No review text"
+                      )}
+
+                    </div>
+
+                  </div>
+
+                `)
+                .join("")
+              :
+              `
+                <div class="muted">
+                  No review texts were returned by the source.
+                </div>
+              `
+            }
+
+          </div>
+
+
+        </div>
+
+      </section>
+
+
+      <section class="ai-section">
+
+        <div class="section-top">
+
+          <div>
+
+            <div class="section-kicker">
+              ARTIFICIAL INTELLIGENCE
+            </div>
+
+            <h2 class="section-title">
+              AI Intelligence
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div id="aiResult">
+
+          <div class="ai-status">
+
+            <div class="ai-spinner"></div>
+
+            <div>
+
+              <div class="ai-status-title">
+                Source data rendered successfully
+              </div>
+
+              <div class="ai-status-text">
+                AI analysis is starting now.
+                Product information is already visible above.
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+    </div>
+
+  `;
+
+
+  /*
+   * IMPORTANT:
+   * Give browser one paint opportunity BEFORE AI starts.
+   */
+
+  requestAnimationFrame(function(){
+
+    requestAnimationFrame(function(){
+
+      analyzeAfterRender(data);
+
+    });
+
+  });
+
+}
+
+
+/* =========================================================
+   AI AFTER RENDER
+========================================================= */
+
+async function analyzeAfterRender(data){
+
+  const aiResult =
+    document.getElementById("aiResult");
+
+  if(!aiResult){
+
+    return;
+
+  }
+
+
+  try{
+
+    /*
+     * /analyze gets the SAME REAL FETCH DATA.
+     *
+     * No second product fetch.
+     * No /scan.
+     */
+
+    const response =
+      await fetch(
+        "/analyze",
+        {
+          method:"POST",
+
+          headers:{
+            "Content-Type":
+              "application/json"
+          },
+
+          body:
+            JSON.stringify({
+
+              product:
+                data.product,
+
+              source:{
+                ...(data.source || {}),
+
+                /*
+                 * Make fetched reviews
+                 * available to the analyzer
+                 * without changing prompts.
+                 */
+
+                reviews:
+                  data.reviews || null
+
+              }
+
+            })
+
+        }
+      );
+
+
+    const result =
+      await response.json();
+
+
+    if(
+      !response.ok ||
+      !result.success
+    ){
+
+      throw new Error(
+        result.error ||
+        result.message ||
+        "AI analysis unavailable."
+      );
+
+    }
+
+
+    /*
+     * SAVE AI RESULT WITHOUT REMOVING
+     * ANY FETCHED PRODUCT DATA.
+     */
+
+    const finalData = {
+
+      ...data,
+
+      analysis:
+        result.analysis,
+
+      model:
+        result.model,
+
+      analyzer:
+        result.analyzer,
+
+      aiStatus:
+        "COMPLETE"
+
+    };
+
+
+    saveData(finalData);
+
+
+    renderAIResult(
+      result.analysis
+    );
+
+
+    status.textContent =
+      "SCAN COMPLETE";
+
+    status.className =
+      "status ready";
+
+
+    const steps =
+      document.querySelectorAll(
+        ".pipeline-step"
+      );
+
+    if(steps[2]){
+
+      steps[2]
+        .classList.add("active");
+
+    }
+
+
+  }catch(error){
+
+    console.warn(
+      "AI unavailable:",
+      error.message
+    );
+
+
+    /*
+     * CRITICAL:
+     * DO NOT TOUCH / REMOVE FETCH DATA.
+     */
+
+    saveData({
+
+      ...data,
+
+      analysis:null,
+
+      aiStatus:
+        "FAILED",
+
+      aiError:
+        error.message
+
+    });
+
+
+    aiResult.innerHTML = `
+
+      <div class="ai-status ai-error">
+
+        <div>
+
+          <div class="ai-status-title ai-error-title">
+            ⚠ AI analysis temporarily unavailable
+          </div>
+
+          <div class="ai-status-text">
+            The real product and customer data above
+            is still available.
+          </div>
+
+          <button
+            onclick="retryAI()"
+          >
+            Retry AI Analysis
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    status.textContent =
+      "SOURCE READY";
+
+    status.className =
+      "status ready";
+
+  }
+
+}
+
+
+/* =========================================================
+   AI RESULT ONLY
+========================================================= */
+
+function renderAIResult(analysis){
+
+  const box =
+    document.getElementById("aiResult");
+
+  if(!box){
+
+    return;
+
+  }
+
+
+  const score =
+    analysis?.score ??
+    analysis?.finalScore ??
+    "N/A";
+
+
+  const summary =
+    analysis?.summary ||
+    "AI analysis completed.";
+
+
+  box.innerHTML = `
+
+    <div class="analysis-result">
+
+
+      <div class="analysis-score">
+
+        <div>
+
+          <div class="analysis-score-number">
+            ${esc(score)}
+          </div>
+
+          <div class="analysis-score-label">
+            FINAL SCORE
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="analysis-summary">
+
+        <b>
+          AI Evidence Summary
+        </b>
+
+        <p>
+          ${esc(summary)}
+        </p>
+
+        <div class="source-badge">
+          ✓ AI ANALYSIS COMPLETE
+        </div>
+
+      </div>
+
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   RETRY AI
+========================================================= */
+
+window.retryAI =
+  function(){
+
+    if(!currentData){
+
+      return;
+
+    }
+
+    const box =
+      document.getElementById(
+        "aiResult"
+      );
+
+    if(box){
+
+      box.innerHTML = `
+
+        <div class="ai-status">
+
+          <div class="ai-spinner"></div>
+
+          <div>
+
+            <div class="ai-status-title">
+              Retrying AI analysis...
+            </div>
+
+            <div class="ai-status-text">
+              Your fetched product data remains visible.
+            </div>
+
+          </div>
+
+        </div>
+
+      `;
+
+    }
+
+    analyzeAfterRender(
+      currentData
+    );
+
+  };
+
+
+/* =========================================================
+   SCAN
+========================================================= */
+
+async function scanProduct(){
+
+  const url =
+    input.value.trim();
+
+
+  if(!url){
+
+    alert(
+      "Please enter a product URL."
+    );
+
+    return;
+
+  }
+
+
+  button.disabled =
+    true;
+
+  pipeline.classList.remove(
+    "hidden"
+  );
+
+
+  status.textContent =
+    "FETCHING";
+
+  status.className =
+    "status";
+
+
+  app.innerHTML = `
+
+    <div class="hero-empty">
+
+      <div class="ai-spinner"
+           style="margin:auto">
+      </div>
+
+      <h2>
+        Fetching real product data...
+      </h2>
+
+      <p>
+        AI is NOT running yet.
+        First we fetch the product.
+      </p>
+
+    </div>
+
+  `;
+
+
+  try{
+
+
+    /*
+     * =====================================================
+     * STEP 1 — FETCH ONLY
+     * =====================================================
+     */
+
+    const response =
+      await fetch(
+        "/fetch",
+        {
+          method:"POST",
+
+          headers:{
+            "Content-Type":
+              "application/json"
+          },
+
+          body:
+            JSON.stringify({
+              url
+            })
+
+        }
+      );
+
+
+    const data =
+      await response.json();
+
+
+    if(
+      !response.ok ||
+      !data.success
+    ){
+
+      throw new Error(
+        data.error ||
+        data.message ||
+        "Product fetch failed."
+      );
+
+    }
+
+
+    /*
+     * =====================================================
+     * STEP 2 — SAVE FETCH DATA
+     * =====================================================
+     */
+
+    saveData({
+
+      ...data,
+
+      analysis:null,
+
+      aiStatus:
+        "PENDING"
+
+    });
+
+
+    /*
+     * =====================================================
+     * STEP 3 — RENDER FETCH DATA
+     * =====================================================
+     */
+
+    status.textContent =
+      "PRODUCT READY";
+
+    status.className =
+      "status ready";
+
+
+    renderSourceData(
+      data
+    );
+
+
+    /*
+     * IMPORTANT:
+     * From this point AI starts ONLY after
+     * the product UI has been rendered.
+     */
+
+
+  }catch(error){
+
+    console.error(
+      "FETCH ERROR:",
+      error
+    );
+
+
+    status.textContent =
+      "FETCH ERROR";
+
+    status.className =
+      "status error";
+
+
+    app.innerHTML = `
+
+      <div class="error">
+
+        <b>
+          Product fetch failed
+        </b>
+
+        <div style="margin-top:8px">
+
+          ${esc(
+            error.message
+          )}
+
+        </div>
+
+      </div>
+
+    `;
+
+  }finally{
+
+    button.disabled =
+      false;
+
+  }
+
+}
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+button.addEventListener(
+  "click",
+  scanProduct
+);
+
+
+input.addEventListener(
+  "keydown",
+  function(event){
+
+    if(
+      event.key === "Enter"
+    ){
+
+      scanProduct();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   LOAD LAST FETCHED DATA
+   NO AI REQUIRED
+========================================================= */
+
+try{
+
+  const saved =
+    localStorage.getItem(
+      "aiCommerceLastScan"
+    );
+
+
+  if(saved){
+
+    const data =
+      JSON.parse(saved);
+
+
+    if(
+      data &&
+      data.product
+    ){
+
+      currentData =
+        data;
+
+      renderSourceData(
+        data
+      );
+
+      status.textContent =
+        data.aiStatus === "COMPLETE"
+        ? "SCAN COMPLETE"
+        : "SOURCE READY";
+
+    }
+
+  }
+
+}catch(error){
+
+  console.warn(
+    "Saved data could not be loaded.",
+    error
+  );
+
+}
+
+})();
+
+</script>
+
+<script src="/theme.js?v=20260823"></script>`r`n<script src="/premium.js?v=20260823"></script>`r`n<script src="/premium-v2.js?v=2"></script></body>
+</html>
+
+
+
+
+
+
+
+

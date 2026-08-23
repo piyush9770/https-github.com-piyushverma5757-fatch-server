@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI Commerce Intelligence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+  <div class="logo">
+    🤖 <span>AI Commerce</span>
+  </div>
+
+  <nav>
+    <a class="nav active" href="index.html">⌂ <span>Dashboard</span></a>
+    <a class="nav" href="product.html">▣ <span>Product</span></a>
+    <a class="nav" href="compliance.html">◈ <span>Compliance</span></a>
+    <a class="nav" href="reviews.html">★ <span>Reviews</span></a>
+    <a class="nav" href="evidence.html">✓ <span>Evidence</span></a>
+  </nav>
+
+  <div class="side-bottom">
+    <span class="dot"></span>
+    Source system ready
+  </div>
+
+</aside>
+
+<main class="main">
+
+<header class="header">
+
+  <div>
+    <div class="eyebrow">AI E-COMMERCE INTELLIGENCE</div>
+    <h1>Product Scanner</h1>
+    <p>Fetch real product information first. AI intelligence follows independently.</p>
+  </div>
+
+  <div id="status" class="status">
+    READY
+  </div>
+
+</header>
+
+<section class="scanner">
+
+  <div class="scanner-input">
+    <span>🔗</span>
+
+    <input
+      id="urlInput"
+      type="url"
+      autocomplete="off"
+      placeholder="Paste Amazon, Flipkart or product URL..."
+    >
+  </div>
+
+  <button
+    id="scanBtn"
+    onclick="scanProduct()"
+  >
+    Scan Product
+  </button>
+
+</section>
+
+<div id="fetchStatus" class="pipeline hidden">
+
+  <div class="pipeline-step active">
+    <span>1</span>
+    <div>
+      <b>Source Fetch</b>
+      <small>Fetching product page</small>
+    </div>
+  </div>
+
+  <div class="pipeline-line"></div>
+
+  <div class="pipeline-step">
+    <span>2</span>
+    <div>
+      <b>Product Data</b>
+      <small>Extracting source fields</small>
+    </div>
+  </div>
+
+  <div class="pipeline-line"></div>
+
+  <div class="pipeline-step">
+    <span>3</span>
+    <div>
+      <b>AI Intelligence</b>
+      <small>Optional analysis</small>
+    </div>
+  </div>
+
+</div>
+
+<div id="loading" class="loading hidden">
+
+  <div class="spinner"></div>
+
+  <div>
+    <b id="loadingTitle">Fetching product...</b>
+    <small id="loadingText">
+      Product information will appear as soon as the source responds.
+    </small>
+  </div>
+
+</div>
+
+<section id="content">
+
+  <div class="hero-empty">
+
+    <div class="hero-icon">⌕</div>
+
+    <h2>Ready to analyze a product</h2>
+
+    <p>
+      Enter a real e-commerce product URL.
+      Product information, images and available customer reviews
+      will be shown from the source before AI analysis.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

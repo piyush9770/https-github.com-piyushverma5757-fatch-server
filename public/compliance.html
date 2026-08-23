@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Compliance Intelligence</title>
+
+  <!-- COMMON SITE CSS -->
+  <link rel="stylesheet" href="style.css?v=20260823">
+
+  <!-- ONLY COMPLIANCE PAGE CSS -->
+  <link rel="stylesheet" href="compliance.css?v=20260823">
+</head>
+
+<body>
+
+  <!-- THEME BUTTON -->
+  <button
+    id="themeToggle"
+    class="theme-toggle"
+    type="button"
+    aria-label="Toggle theme"
+    title="Toggle light / dark theme"
+  >
+    ◐
+  </button>
+
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        🤖 <span>AI Commerce</span>
+      </div>
+
+      <nav>
+
+        <a class="nav" href="index.html">
+          ⌂
+          <span>Dashboard</span>
+        </a>
+
+        <a class="nav" href="product.html">
+          ▣
+          <span>Product</span>
+        </a>
+
+        <a class="nav active" href="compliance.html">
+          ◈
+          <span>Compliance</span>
+        </a>
+
+        <a class="nav" href="reviews.html">
+          ★
+          <span>Reviews</span>
+        </a>
+
+        <a class="nav" href="evidence.html">
+          ✓
+          <span>Evidence Report</span>
+        </a>
+
+      </nav>
+
+      <div class="side-bottom">
+        <span class="dot"></span>
+        System Online
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <header class="header">
+
+        <div>
+          <h1>Compliance Intelligence</h1>
+          <p>Evidence-based AI compliance analysis</p>
+        </div>
+
+        <a class="back" href="index.html">
+          ← Dashboard
+        </a>
+
+      </header>
+
+
+      <!-- APP WILL RENDER HERE -->
+      <div id="page"></div>
+
+    </main>
+
+  </div>
+
+
+  <!-- APP -->
+  <script src="app.js?v=20260823"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      if (typeof renderCompliancePage === "function") {
+        renderCompliancePage();
+      } else {
+        console.error("renderCompliancePage() not found in app.js");
+      }
+
+    });
+  </script>
+
+
+  <!-- THEME -->
+  <script src="theme.js?v=20260823"></script>
+
+</body>
+</html>

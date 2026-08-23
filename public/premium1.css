@@ -1,0 +1,820 @@
+﻿/* =========================================================
+   AI COMMERCE — PREMIUM MOTION SYSTEM
+   UI ONLY
+========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root{
+
+    --pm-bg:#f3f5fb;
+    --pm-text:#111522;
+    --pm-muted:#707991;
+
+    --pm-blue:#5b5cf6;
+    --pm-purple:#8b5cf6;
+    --pm-cyan:#26c6da;
+
+    --pm-glass:
+        rgba(255,255,255,.62);
+
+    --pm-border:
+        rgba(255,255,255,.78);
+
+    --pm-shadow:
+        0 20px 60px rgba(40,50,90,.10);
+}
+
+html[data-theme="dark"]{
+
+    --pm-bg:#070a12;
+    --pm-text:#f4f6ff;
+    --pm-muted:#8993aa;
+
+    --pm-glass:
+        rgba(18,23,39,.64);
+
+    --pm-border:
+        rgba(255,255,255,.09);
+
+    --pm-shadow:
+        0 25px 80px rgba(0,0,0,.42);
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+body{
+
+    font-family:
+        "Space Grotesk",
+        "DM Sans",
+        "Inter",
+        "Segoe UI",
+        sans-serif !important;
+
+    background:
+        var(--pm-bg) !important;
+
+    color:
+        var(--pm-text) !important;
+}
+
+
+/* =========================================================
+   ANIMATED ATMOSPHERE
+========================================================= */
+
+.pm-atmosphere{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:-5;
+}
+
+.pm-blob{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(80px);
+
+    opacity:.20;
+
+    will-change:transform;
+
+    mix-blend-mode:multiply;
+}
+
+html[data-theme="dark"]
+.pm-blob{
+
+    opacity:.13;
+
+    mix-blend-mode:screen;
+}
+
+.pm-blob.one{
+
+    width:420px;
+    height:420px;
+
+    top:-150px;
+    left:15%;
+
+    background:
+        #645bff;
+
+    animation:
+        pmBlobOne 13s ease-in-out infinite alternate;
+}
+
+.pm-blob.two{
+
+    width:360px;
+    height:360px;
+
+    right:-100px;
+    top:25%;
+
+    background:
+        #26c6da;
+
+    animation:
+        pmBlobTwo 16s ease-in-out infinite alternate;
+}
+
+.pm-blob.three{
+
+    width:450px;
+    height:450px;
+
+    left:25%;
+    bottom:-220px;
+
+    background:
+        #9b5cff;
+
+    animation:
+        pmBlobThree 18s ease-in-out infinite alternate;
+}
+
+@keyframes pmBlobOne{
+
+    from{
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+
+    to{
+        transform:
+            translate3d(170px,120px,0)
+            scale(1.25);
+    }
+}
+
+@keyframes pmBlobTwo{
+
+    from{
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+
+    to{
+        transform:
+            translate3d(-140px,100px,0)
+            scale(1.3);
+    }
+}
+
+@keyframes pmBlobThree{
+
+    from{
+        transform:
+            translate3d(0,0,0)
+            scale(1);
+    }
+
+    to{
+        transform:
+            translate3d(120px,-100px,0)
+            scale(1.2);
+    }
+}
+
+
+/* =========================================================
+   MOUSE FOLLOWER
+========================================================= */
+
+.pm-cursor{
+
+    position:fixed;
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:999999;
+
+    transform:
+        translate3d(-50%,-50%,0);
+
+    background:
+        rgba(103,108,255,.9);
+
+    box-shadow:
+        0 0 25px rgba(103,108,255,.55),
+        0 0 70px rgba(103,108,255,.22);
+
+    mix-blend-mode:multiply;
+
+    transition:
+        width .2s ease,
+        height .2s ease,
+        opacity .2s ease;
+
+    will-change:
+        transform;
+}
+
+html[data-theme="dark"]
+.pm-cursor{
+
+    mix-blend-mode:screen;
+}
+
+.pm-cursor-ring{
+
+    position:fixed;
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:999998;
+
+    border:
+        1px solid rgba(91,92,246,.35);
+
+    transform:
+        translate3d(-50%,-50%,0);
+
+    transition:
+        width .25s ease,
+        height .25s ease,
+        border-color .25s ease;
+
+    will-change:
+        transform;
+}
+
+
+/* =========================================================
+   PAGE REVEAL
+========================================================= */
+
+.pm-reveal{
+
+    opacity:0;
+
+    transform:
+        translateY(35px)
+        scale(.985);
+
+    transition:
+        opacity .75s cubic-bezier(.22,.8,.25,1),
+        transform .75s cubic-bezier(.22,.8,.25,1);
+}
+
+.pm-reveal.pm-visible{
+
+    opacity:1;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+/* =========================================================
+   CARD MOTION
+========================================================= */
+
+.pm-tilt{
+
+    position:relative;
+
+    transform-style:preserve-3d;
+
+    will-change:
+        transform;
+
+    transition:
+        transform .18s ease,
+        box-shadow .3s ease;
+}
+
+.pm-tilt::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    background:
+        radial-gradient(
+            circle at var(--mx,50%) var(--my,50%),
+            rgba(255,255,255,.38),
+            transparent 32%
+        );
+
+    transition:
+        opacity .3s ease;
+}
+
+.pm-tilt:hover::after{
+
+    opacity:1;
+}
+
+
+/* =========================================================
+   SHINE
+========================================================= */
+
+.pm-shine{
+
+    overflow:hidden !important;
+}
+
+.pm-shine::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-130%;
+
+    width:65%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    transform:
+        skewX(-20deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.24),
+            transparent
+        );
+
+    transition:
+        left .8s cubic-bezier(.2,.7,.2,1);
+
+    z-index:5;
+}
+
+.pm-shine:hover::before{
+
+    left:150%;
+}
+
+
+/* =========================================================
+   PREMIUM BUTTON
+========================================================= */
+
+button,
+.nav,
+a{
+
+    -webkit-tap-highlight-color:
+        transparent;
+}
+
+.pm-magnetic{
+
+    transition:
+        transform .22s cubic-bezier(.2,.8,.2,1),
+        box-shadow .22s ease;
+}
+
+.pm-magnetic:hover{
+
+    box-shadow:
+        0 15px 35px rgba(91,92,246,.25);
+}
+
+
+/* =========================================================
+   ACTIVE NAV MOTION
+========================================================= */
+
+.nav{
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.nav::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    left:-110%;
+    top:0;
+
+    background:
+        linear-gradient(
+            100deg,
+            transparent,
+            rgba(255,255,255,.14),
+            transparent
+        );
+
+    transition:
+        left .55s ease;
+
+    pointer-events:none;
+}
+
+.nav:hover::after{
+
+    left:110%;
+}
+
+
+/* =========================================================
+   HEADLINE MOTION
+========================================================= */
+
+.pm-title-reveal{
+
+    overflow:hidden;
+}
+
+.pm-title-reveal > *{
+
+    animation:
+        pmTitleIn .9s cubic-bezier(.16,1,.3,1)
+        both;
+}
+
+@keyframes pmTitleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(100%);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   NUMBER POP
+========================================================= */
+
+.pm-number{
+
+    animation:
+        pmNumber .8s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes pmNumber{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(15px)
+            scale(.85);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   IMAGE FLOAT
+========================================================= */
+
+.source-image{
+
+    animation:
+        pmImageFloat 5s ease-in-out infinite;
+}
+
+@keyframes pmImageFloat{
+
+    0%,100%{
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50%{
+
+        transform:
+            translateY(-8px)
+            rotate(.5deg);
+    }
+}
+
+
+/* =========================================================
+   STATUS PULSE
+========================================================= */
+
+.status.ready{
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.status.ready::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    left:10px;
+
+    top:50%;
+
+    transform:
+        translateY(-50%);
+
+    box-shadow:
+        0 0 0 0 rgba(255,255,255,.7);
+
+    animation:
+        pmPulse 1.8s infinite;
+}
+
+@keyframes pmPulse{
+
+    70%{
+
+        box-shadow:
+            0 0 0 8px rgba(255,255,255,0);
+    }
+
+    100%{
+
+        box-shadow:
+            0 0 0 0 rgba(255,255,255,0);
+    }
+}
+
+
+/* =========================================================
+   GLASS DEPTH
+========================================================= */
+
+.source-hero,
+.quick-source,
+.review-section,
+.ai-section,
+.review-card,
+.review-count,
+.ai-status,
+.scanner,
+.pipeline{
+
+    background:
+        var(--pm-glass) !important;
+
+    border:
+        1px solid var(--pm-border) !important;
+
+    backdrop-filter:
+        blur(25px)
+        saturate(150%);
+
+    -webkit-backdrop-filter:
+        blur(25px)
+        saturate(150%);
+
+    box-shadow:
+        var(--pm-shadow) !important;
+}
+
+
+/* =========================================================
+   HOVER LIFT
+========================================================= */
+
+.quick-source,
+.review-card{
+
+    transition:
+        transform .28s cubic-bezier(.2,.8,.2,1),
+        box-shadow .28s ease,
+        border-color .28s ease;
+}
+
+.quick-source:hover,
+.review-card:hover{
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 28px 70px rgba(50,60,110,.16) !important;
+
+    border-color:
+        rgba(91,92,246,.28) !important;
+}
+
+
+/* =========================================================
+   SCAN BUTTON
+========================================================= */
+
+#scanBtn{
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:
+        transform .25s cubic-bezier(.2,.8,.2,1),
+        box-shadow .25s ease;
+}
+
+#scanBtn::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+    height:0;
+
+    left:50%;
+    top:50%;
+
+    border-radius:50%;
+
+    background:
+        rgba(255,255,255,.22);
+
+    transform:
+        translate(-50%,-50%);
+
+    transition:
+        width .5s ease,
+        height .5s ease;
+}
+
+#scanBtn:hover::before{
+
+    width:350px;
+    height:350px;
+}
+
+#scanBtn:hover{
+
+    transform:
+        translateY(-3px)
+        scale(1.015);
+
+    box-shadow:
+        0 18px 45px rgba(91,92,246,.35);
+}
+
+
+/* =========================================================
+   THEME BUTTON
+========================================================= */
+
+#themeToggle{
+
+    position:fixed !important;
+
+    top:20px !important;
+    right:22px !important;
+
+    width:48px !important;
+    height:48px !important;
+
+    z-index:99999 !important;
+
+    border:
+        1px solid var(--pm-border) !important;
+
+    border-radius:50% !important;
+
+    background:
+        var(--pm-glass) !important;
+
+    color:
+        var(--pm-text) !important;
+
+    backdrop-filter:
+        blur(20px);
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    box-shadow:
+        var(--pm-shadow);
+
+    transition:
+        transform .35s cubic-bezier(.2,.8,.2,1),
+        box-shadow .3s ease;
+}
+
+#themeToggle:hover{
+
+    transform:
+        rotate(25deg)
+        scale(1.1);
+
+    box-shadow:
+        0 18px 50px rgba(91,92,246,.25);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:760px){
+
+    .pm-cursor,
+    .pm-cursor-ring{
+
+        display:none;
+    }
+
+    .pm-tilt{
+
+        transform:none !important;
+    }
+
+    .pm-blob{
+
+        filter:blur(60px);
+
+        opacity:.12;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation:none !important;
+
+        transition:none !important;
+    }
+
+}
